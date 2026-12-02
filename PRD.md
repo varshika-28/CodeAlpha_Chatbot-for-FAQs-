@@ -668,14 +668,14 @@ gantt
 
 | # | Deliverable | Description | Status |
 |---|-------------|-------------|--------|
-| 1 | **Source code** | `app.py` and `chatbot.py` (and optional `config.py`) | Planned |
-| 2 | **FAQ dataset** | `data/faqs.csv` with question–answer pairs | Planned |
-| 3 | **Dependency file** | `requirements.txt` | Planned |
-| 4 | **README.md** | Setup, usage and project description | Drafted |
-| 5 | **PRD.md** | This requirements document | Drafted |
-| 6 | **Test documentation** | Test cases and results, including the chosen similarity threshold | Planned |
-| 7 | **Working demo** | Local run of the chatbot (screenshots or short recording) | Planned |
-| 8 | **Internship submission** | Repository link or files as required by CodeAlpha | Planned *(Placeholder)* |
+| 1 | **Source code** | `app.py`, `chatbot.py`, `preprocessing.py`, and `config.py` | Implemented |
+| 2 | **FAQ dataset** | `data/faqs.csv` with 52 question–answer pairs across 9 categories | Implemented |
+| 3 | **Dependency file** | `requirements.txt` | Implemented |
+| 4 | **README.md** | Setup, usage, NLP pipeline, and verified test results | Updated |
+| 5 | **PRD.md** | This requirements document | Updated |
+| 6 | **Test suite** | `tests/test_chatbot.py` (36 tests + threshold evaluation benchmark) | Verified (`36 passed in 11.48s`) |
+| 7 | **Working demo** | Local run of `streamlit run app.py` | Verified (`/_stcore/health` `200 ok`) |
+| 8 | **Internship submission** | Repository link or files as required by CodeAlpha | Ready *(Placeholder)* |
 
 ---
 

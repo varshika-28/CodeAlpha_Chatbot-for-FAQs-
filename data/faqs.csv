@@ -1,0 +1,53 @@
+question,answer,category
+How do I reset my password?,"Click ""Forgot Password"" on the login page, enter your registered email address, and follow the reset link sent to your inbox.",Account
+I forgot my password how can I recover my account?,"Click ""Forgot Password"" on the login page, enter your registered email address, and follow the reset link sent to your inbox.",Account
+How do I create a new account?,"Click ""Sign Up"" at the top right of the homepage, enter your name, email address, and a strong password, then verify your email.",Account
+Can I checkout as a guest without creating an account?,"Yes. Select ""Continue as Guest"" at checkout to place an order using just your email address and shipping details.",Account
+How can I update my email address or profile details?,"Log in to your account and go to Account Settings > Profile to update your name, email address, or phone number.",Account
+How do I change my saved shipping address?,"Go to Account Settings > Addresses to add, edit, or set a default shipping address for future orders.",Account
+How do I delete my account?,"Go to Account Settings > Privacy and select ""Delete Account"". Note that permanent deletion removes your order history and cannot be undone.",Account
+How is my personal data protected?,"We protect your personal information using encryption and strict access controls, and we never sell your data to third parties.",Account
+What is your refund policy?,"Items can be returned within 30 days of delivery for a full refund, provided they are unused and in their original packaging.",Returns & Refunds
+Can I get my money back if I return an item?,"Yes, unused items returned within 30 days of delivery qualify for a full refund to your original payment method.",Returns & Refunds
+Can I return a product if I change my mind?,"Yes, unused items in original packaging can be returned within 30 days of delivery for a full refund or store credit.",Returns & Refunds
+How do I return an item?,"Go to My Orders, select the item you want to return, choose a return reason, and print the prepaid return shipping label.",Returns & Refunds
+Is return shipping free?,"Return shipping is free for damaged, defective, or incorrect items. For other returns, a $4.99 return label fee is deducted from the refund.",Returns & Refunds
+How long does it take to receive a refund?,"Once we receive and inspect your returned item, refunds are processed within 5 to 7 business days to your original payment method.",Returns & Refunds
+When will my refund appear on my bank statement?,"After we process your refund, it typically takes 3 to 5 additional business days for your bank or card issuer to post the credit.",Returns & Refunds
+Can I exchange an item for a different size or color?,"Yes! Select ""Exchange"" instead of ""Refund"" when starting your return in My Orders, and choose the replacement size or color.",Returns & Refunds
+What if I received a damaged or wrong item?,"Contact customer support within 48 hours of delivery with a photo of the item and your order number, and we will send a free replacement.",Returns & Refunds
+Are sale or clearance items eligible for return?,"Final-sale and clearance items marked ""Non-Returnable"" cannot be returned unless they arrive damaged or defective.",Returns & Refunds
+Do you offer international shipping?,Yes. We ship to over 50 countries worldwide. International shipping rates and delivery times vary by destination and are calculated at checkout.,Shipping
+Who pays for customs duties and import taxes on international orders?,"International orders may be subject to local customs duties or import taxes, which are the responsibility of the recipient upon delivery.",Shipping
+How long does standard shipping take?,Standard domestic shipping typically takes 3 to 5 business days after your order has been processed.,Shipping
+Do you offer express or next-day delivery?,Yes. Express shipping (1 to 2 business days) is available at checkout for an additional fee on eligible items.,Shipping
+How much does shipping cost?,"Standard shipping is free on orders over $50. For orders under $50, a flat shipping fee of $5.99 applies.",Shipping
+How do I qualify for free shipping?,"Orders totaling $50 or more before tax qualify automatically for free standard domestic shipping.",Shipping
+Do you deliver to PO boxes or APO/FPO addresses?,"Yes, standard shipping is available for PO boxes and military APO/FPO addresses, though express delivery is not supported for those locations.",Shipping
+What should I do if my package is lost or delayed?,"Check your tracking link first for carrier updates. If your package has not moved for 5 business days, contact support so we can investigate or reship.",Shipping
+How can I track my order?,"Once your order ships, you will receive a confirmation email with a tracking link. You can also check live status under My Orders.",Orders
+Where is my order status?,"Log in to your account and open My Orders to view the current status, tracking number, and estimated delivery date.",Orders
+I did not receive an order confirmation email what should I do?,"Check your spam or junk folder first. If you still cannot find it, log in to My Orders or contact support with your email address to resend the receipt.",Orders
+How can I download my order invoice or receipt?,"Open My Orders, select the order you need, and click ""Download Invoice"" to save a PDF copy of your receipt.",Orders
+Can I cancel or modify my order after placing it?,"Orders can be canceled or modified within 1 hour of placement from My Orders. After that, the order enters processing and cannot be changed.",Orders
+Can I change my shipping address after placing an order?,"If your order was placed within the last hour, you can update the address in My Orders. Otherwise, contact support immediately before the package ships.",Orders
+Why was my order canceled?,Orders may be canceled if an item goes out of stock or if payment verification fails. You will receive an email explanation and an automatic refund.,Orders
+What payment methods do you accept?,"We accept Visa, Mastercard, American Express, PayPal, Apple Pay, Google Pay, and store gift cards.",Payments
+Is my payment information secure?,"Yes. All transactions are encrypted with industry-standard SSL/TLS security, and we never store your full credit card number.",Payments
+Do you offer cash on delivery?,"We currently accept online digital and card payments only; cash on delivery is not available.",Payments
+Can I use a promo code or discount coupon?,"Yes. Enter your promo code in the ""Discount Code"" box during checkout and click ""Apply"" before completing payment.",Payments
+Why is my promo code not working?,"Promo codes may be expired, valid only on specific categories, or require a minimum order amount. Only one promo code can be used per order.",Payments
+Why is my payment failing or getting declined?,"Check that your card details, billing address, and expiration date are correct. If the issue persists, contact your bank or try another payment method.",Payments
+Do you offer gift cards?,Yes. Digital gift cards are available in amounts from $10 to $500 and can be emailed directly to the recipient.,Payments
+How do I redeem a gift card?,"Enter your gift card code in the ""Gift Card or Promo Code"" field at checkout; any remaining balance stays on the card for future orders.",Payments
+How do I contact customer support?,"You can reach our support team via live chat, by emailing support@example.com, or by calling 1-800-555-0199 Monday through Friday, 9 AM to 6 PM.",Support
+What are your customer service hours?,"Our customer support team is available Monday through Friday from 9:00 AM to 6:00 PM EST, excluding major holidays.",Support
+How long does it take customer support to reply to emails?,"Email inquiries are typically answered within 24 business hours. For urgent order issues, we recommend using live chat.",Support
+Do you offer a warranty on products?,Most electronics and appliances include a 1-year manufacturer warranty. Check the product description page for specific warranty terms.,Warranty
+How do I claim a warranty?,Keep your order confirmation as proof of purchase and contact our support team with your order number and a description of the issue.,Warranty
+Can I save items to a wishlist?,Yes. Click the heart icon on any product page to save it to your Wishlist for easy access later.,Shopping
+How do I know when an out-of-stock item is back?,"Click ""Notify Me"" on the out-of-stock product page and enter your email to receive an alert as soon as it is restocked.",Shopping
+How can I find the right size before ordering?,"Each clothing and footwear product page includes a ""Size Guide"" link with detailed measurements in inches and centimeters.",Shopping
+Do you offer bulk or wholesale discounts?,"Yes, orders of 20 or more units of the same item may qualify for bulk pricing. Contact support with the product SKU and quantity for a quote.",Shopping
+Do you have physical retail stores?,"We currently operate exclusively online, which allows us to offer lower prices and ship directly to your door.",About
+How do I unsubscribe from promotional emails?,"Click the ""Unsubscribe"" link at the bottom of any marketing email, or turn off promotional notifications in Account Settings.",About

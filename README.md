@@ -15,8 +15,8 @@
 
 ---
 
-> **📌 Documentation status note**
-> This README was written **before the source code was available for inspection**. The sections that describe the implementation (folder structure, file names, exact behavior, example outputs) reflect the **planned design** of FAQz and are marked **(Planned)** or **(Placeholder)** where relevant. Please update these sections to match the final code once the project is complete.
+> **📌 Implementation status**
+> All core source files (`app.py`, `chatbot.py`, `preprocessing.py`, `config.py`), the FAQ dataset (`data/faqs.csv`), unit tests (`tests/test_chatbot.py`), and `requirements.txt` have been implemented. See Sections 9–14 for the exact file structure, setup commands, and NLP pipeline.
 
 ---
 
@@ -90,17 +90,15 @@ There is a need for a lightweight tool that understands a user's question well e
 
 ## 5. Key Features
 
-> Features below describe the **intended design** of FAQz. Please confirm each one against the final implementation.
-
 | Feature | Description | Status |
 |---------|-------------|--------|
-| 💬 Chat interface | Web-based UI built with Streamlit | Planned |
-| 🧹 Text preprocessing | Lowercasing, punctuation removal, tokenization, stop-word removal using NLTK | Planned |
-| 📊 TF-IDF vectorization | Converts FAQ questions and user queries into numerical vectors using Scikit-learn | Planned |
-| 🎯 Similarity matching | Cosine similarity finds the closest FAQ question | Planned |
-| 📚 Dataset-driven answers | FAQs stored in a file and loaded with Pandas, so they are easy to edit | Planned |
-| 🛟 Fallback response | A polite message when no FAQ is similar enough to the question | Planned |
-| 🔌 Offline matching | No external AI API or generative model is used | Planned |
+| 💬 Chat interface | Web-based UI built with Streamlit (`app.py`) | Implemented |
+| 🧹 Text preprocessing | Lowercasing, contraction normalization, punctuation removal, tokenization, negation-preserving stop-word removal, and noun/verb lemmatization using NLTK (`preprocessing.py`) | Implemented |
+| 📊 TF-IDF vectorization | Word-level (`1–2` n-grams, sublinear TF) + character-level (`char_wb` `3–5` n-grams) TF-IDF using Scikit-learn (`chatbot.py`) | Implemented |
+| 🎯 Similarity matching | Cosine similarity with configurable threshold (`0.30`) and deterministic tie-breaking (`chatbot.py`) | Implemented |
+| 📚 Dataset-driven answers | 52 online-store FAQs across 9 categories stored in `data/faqs.csv` and loaded with Pandas | Implemented |
+| 🛟 Fallback response | Polite fallback message (with optional related-question suggestions) when no FAQ meets the similarity threshold | Implemented |
+| 🔌 Offline matching | No external AI API or generative model is used | Implemented |
 
 ---
 
@@ -175,18 +173,21 @@ flowchart TD
 
 ## 9. Project Folder Structure
 
-> **(Planned / Placeholder)** The structure below is a suggested layout. File and folder names may differ in the final project.
-
 ```text
 FAQz/
 │
-├── app.py                 # Streamlit application (chat interface)  [planned]
-├── chatbot.py             # Preprocessing, TF-IDF and similarity logic  [planned]
+├── app.py                 # Streamlit application (chat interface)
+├── chatbot.py             # TF-IDF vectorization, cosine similarity, and matching logic
+├── preprocessing.py       # NLTK text preprocessing pipeline
+├── config.py              # Centralized settings (paths, threshold, messages)
 ├── data/
-│   └── faqs.csv           # FAQ dataset (question, answer columns)  [planned]
-├── requirements.txt       # Python dependencies  [planned]
+│   └── faqs.csv           # FAQ dataset (question, answer, category columns)
+├── tests/
+│   └── test_chatbot.py    # Pytest unit and integration tests
+├── requirements.txt       # Python dependencies
 ├── README.md              # Project documentation
-└── .gitignore             # Files to exclude from version control  [optional]
+├── PRD.md                 # Product Requirements Document
+└── .gitignore             # Files to exclude from version control
 ```
 
 ---
@@ -202,13 +203,14 @@ Before you begin, make sure you have the following:
 | **Git** | Optional, needed only to clone the repository |
 | **Internet access** | Needed once to install packages and download NLTK data |
 
-**Python libraries (planned `requirements.txt`):**
+**Python libraries (`requirements.txt`):**
 
 ```text
-streamlit
-nltk
-scikit-learn
-pandas
+streamlit>=1.32.0
+nltk>=3.8.1
+scikit-learn>=1.4.0
+pandas>=2.2.0
+pytest>=8.0.0
 ```
 
 ---
@@ -258,13 +260,11 @@ pip install streamlit nltk scikit-learn pandas
 
 ### Step 5: Download the required NLTK data
 
-NLTK needs some language resources for text preprocessing. Run:
+`preprocessing.py` automatically downloads missing NLTK resources on first run, or you can pre-download them manually:
 
 ```bash
-python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords'); nltk.download('wordnet')"
+python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab'); nltk.download('stopwords'); nltk.download('wordnet')"
 ```
-
-> **Note:** The exact NLTK resources needed depend on the final preprocessing code (for example, `wordnet` is needed only if lemmatization is used, and newer NLTK versions may also require `punkt_tab`). Update this step to match your implementation.
 
 ---
 
@@ -276,7 +276,11 @@ From the project root folder (with your virtual environment activated), run:
 streamlit run app.py
 ```
 
-> `app.py` is the **planned** entry file name. Use the actual name of your Streamlit file if it is different.
+To run the automated test suite:
+
+```bash
+pytest -v
+```
 
 Streamlit will start a local server and usually open the app in your browser at:
 
@@ -303,17 +307,21 @@ If the browser does not open automatically, copy the link from the terminal and 
 
 ## 14. NLP Techniques Used
 
-> The techniques below are the **planned** pipeline. Confirm each step against the final code.
-
 | Technique | Library | What it does |
 |-----------|---------|--------------|
-| **Lowercasing** | Python | Makes text consistent ("Refund" and "refund" are treated the same) |
-| **Punctuation removal** | Python / NLTK | Removes symbols that do not help matching |
-| **Tokenization** | NLTK | Splits sentences into individual words |
-| **Stop-word removal** | NLTK | Removes very common words such as "the", "is" and "a" |
-| **Lemmatization / Stemming** *(optional)* | NLTK | Reduces words to their base form (for example, "shipping" → "ship") |
-| **TF-IDF vectorization** | Scikit-learn | Converts text into weighted numerical vectors |
-| **Cosine similarity** | Scikit-learn | Measures how close the user's question is to each FAQ question |
+| **Lowercasing & Contraction Expansion** | Python / `re` | Normalizes case and expands contractions (e.g., `"isn't"` → `"is not"`) |
+| **Punctuation removal** | Python / `re` | Removes symbols and extra whitespace |
+| **Tokenization** | NLTK (`word_tokenize`) | Splits sentences into individual words |
+| **Stop-word removal** | NLTK | Removes common noise words while preserving negations (`no`, `not`, `nor`, `never`) |
+| **Lemmatization** | NLTK (`WordNetLemmatizer`) | Reduces nouns and verbs to their base form (e.g., `"returning"` → `"return"`, `"items"` → `"item"`) |
+| **Word + Char TF-IDF** | Scikit-learn | Word n-grams `(1, 2)` + `char_wb` `(3, 5)` with `sublinear_tf=True` for semantic keyword weighting and typo resilience |
+| **Cosine similarity** | Scikit-learn | Measures vector similarity (`0.0` to `1.0`) against `SIMILARITY_THRESHOLD = 0.30` |
+
+### Verified Test Results
+
+- **Pytest suite:** `36 passed in 11.48s` (`pytest -v`), covering preprocessing, dataset validation, exact matching, reworded questions, text/typo variations, unrelated/empty/long inputs, deterministic tie-breaking, and an 18-query evaluation benchmark.
+- **Threshold evaluation (`0.30`):** `17/18 (94.4%)` overall accuracy (`13/14` in-domain, `4/4` out-of-domain fallback).
+- **Streamlit health check:** Verified `streamlit run app.py` starts cleanly (`/_stcore/health` returned `200 ok`).
 
 ---
 
